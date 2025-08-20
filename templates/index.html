@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Python AI Tutor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chatbot.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="tutor-container">
+        <!-- Header Section -->
+        <header class="tutor-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="avatar">
+                        <i class="fa-brands fa-python"></i>
+                    </div>
+                    <div class="title">
+                        <h1>Python AI Tutor</h1>
+                        <p>Your Personal Programming Learning Assistant</p>
+                    </div>
+                </div>
+                <div class="language-selector">
+                    <label for="languageSelect">Choose Language:</label>
+                    <select id="languageSelect" onchange="languageChosen()">
+                        <option value="">-- Select Language --</option>
+                        <option value="English">🇺🇸 English</option>
+                        <option value="Hindi">🇮🇳 Hindi</option>
+                        <option value="Kannada">🇮🇳 Kannada</option>
+                        <option value="Telugu">🇮🇳 Telugu</option>
+                        <option value="Tamil">🇮🇳 Tamil</option>
+                        <option value="Marathi">🇮🇳 Marathi</option>
+                    </select>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="tutor-main">
+            <div class="chat-section">
+                <div class="chat-header">
+                    <div class="chat-info">
+                        <h2 id="currentLanguage">Welcome to Python AI Tutor</h2>
+                        <p id="languageStatus">Please select a language to begin your Python programming journey</p>
+                    </div>
+                    <div class="chat-actions">
+                        <button class="action-btn" onclick="clearChat()" title="Clear Chat">
+                            <i class="fa-solid fa-trash"></i>
+                        </button>
+                        <button class="action-btn" onclick="toggleFullscreen()" title="Fullscreen">
+                            <i class="fa-solid fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="chat-messages" id="chatMessages">
+                    <div class="welcome-message">
+                        <div class="welcome-content">
+                            <div class="welcome-icon">
+                                <i class="fa-brands fa-python"></i>
+                            </div>
+                            <h3>Hello! I'm your Python AI Tutor</h3>
+                            <p>I'm here to help you learn Python programming from basics to advanced concepts. Choose a language above to get started with your personalized programming learning experience.</p>
+                            <div class="features">
+                                <div class="feature">
+                                    <i class="fa-solid fa-code"></i>
+                                    <span>Python Programming</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fa-solid fa-language"></i>
+                                    <span>Multi-language</span>
+                                </div>
+                                <div class="feature">
+                                    <i class="fa-solid fa-book"></i>
+                                    <span>Comprehensive Learning</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chat-input-section" id="inputSection" style="display: none;">
+                    <div class="input-container">
+                        <div class="input-wrapper">
+                            <input type="text" id="userInput" placeholder="Ask me anything about Python programming..." onkeydown="handleKey(event)">
+                            <button class="send-btn" onclick="sendMessage()" id="sendBtn">
+                                <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                        <div class="input-suggestions">
+                            <button class="suggestion-btn" onclick="askQuestion('Explain Python variables and data types')">Variables & Data Types</button>
+                            <button class="suggestion-btn" onclick="askQuestion('How do loops work in Python?')">Loops & Control Flow</button>
+                            <button class="suggestion-btn" onclick="askQuestion('What are functions in Python?')">Functions</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar with Learning Tools -->
+            <aside class="tutor-sidebar">
+                <div class="sidebar-section">
+                    <h3><i class="fa-solid fa-tools"></i> Programming Tools</h3>
+                    <div class="tool-buttons">
+                        <button class="tool-btn" onclick="generateSummary()">
+                            <i class="fa-solid fa-file-text"></i>
+                            <span>Topic Summary</span>
+                        </button>
+                        <button class="tool-btn" onclick="askForExamples()">
+                            <i class="fa-solid fa-code"></i>
+                            <span>Code Examples</span>
+                        </button>
+                        <button class="tool-btn" onclick="createQuiz()">
+                            <i class="fa-solid fa-question-circle"></i>
+                            <span>Practice Quiz</span>
+                        </button>
+                        <button class="tool-btn" onclick="explainConcept()">
+                            <i class="fa-solid fa-book-open"></i>
+                            <span>Explain Concept</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fa-solid fa-chart-line"></i> Learning Progress</h3>
+                    <div class="progress-stats">
+                        <div class="stat-item">
+                            <span class="stat-number" id="questionsAsked">0</span>
+                            <span class="stat-label">Questions Asked</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="sessionsCount">1</span>
+                            <span class="stat-label">Learning Sessions</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="sidebar-section">
+                    <h3><i class="fa-solid fa-info-circle"></i> Python Learning Tips</h3>
+                    <div class="tips-list">
+                        <div class="tip">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <p>Practice coding regularly - even 15 minutes daily helps</p>
+                        </div>
+                        <div class="tip">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <p>Start with simple programs and gradually increase complexity</p>
+                        </div>
+                        <div class="tip">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <p>Use "explain" for detailed concepts, "brief" for quick answers</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+</body>
+
+</html>

@@ -1,0 +1,9 @@
+Flask
+openai
+langchain
+python-dotenv
+faiss-cpu
+langchain-community
+pypdf
+pypdf2
+tiktoken
